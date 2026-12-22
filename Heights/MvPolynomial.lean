@@ -96,12 +96,11 @@ lemma mulHeight₁Bound_eq (p : K[X]) :
   · simp [iSup_fun_eq_max, toTupleMvPolynomial, finsuppSum_homogenize_eq,
       MvPolynomial.X_pow_eq_monomial]
   · have H : (⨆ s : (MvPolynomial.X (R := K) (σ := Fin 2) 1 ^ p.natDegree).support,
-        if (fun₀ | 1 => p.natDegree : Fin 2 →₀ ℕ) = s then 1 else 0) = (1 : ℝ) := by
+        if s = (fun₀ | 1 => p.natDegree : Fin 2 →₀ ℕ) then 1 else 0) = (1 : ℝ) := by
       rw [MvPolynomial.support_X_pow (R := K) (1 : Fin 2) p.natDegree]
       simp [ciSup_unique]
     suffices ⨆ s : (p.homogenize p.natDegree).support, v.val (p.coeff (s.val 0)) =
         (range (p.natDegree + 1)).sup' nonempty_range_add_one fun n ↦ v.val (p.coeff n) by
-      set_option backward.isDefEq.respectTransparency false in -- temporary measure
       simpa [← Finite.ciSup_sup, iSup_fun_eq_max, toTupleMvPolynomial, coeff_homogenize,
         MvPolynomial.X_pow_eq_monomial, p.sum_eq_natDegree_of_mem_support_homogenize, H]
         using congrArg (max · 1) this
@@ -113,7 +112,6 @@ lemma mulHeight₁Bound_eq (p : K[X]) :
       rcases eq_or_ne (p.coeff n) 0 with h | h
       · simpa [h] using Real.iSup_nonneg_of_nonnegHomClass ..
       · refine Finite.le_ciSup_of_le ⟨fun₀ | 0 => n | 1 => p.natDegree - n, ?_⟩ <| by simp
-        set_option backward.isDefEq.respectTransparency false in -- temporary measure
         simpa [coeff_homogenize, h] using Nat.add_sub_of_le <| le_natDegree_of_ne_zero h
 
 /-- The multiplicative height of the value of a polynomial `p : K[X]` at `x : K` is bounded

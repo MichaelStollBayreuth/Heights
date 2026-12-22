@@ -125,13 +125,8 @@ def RingEquiv.isDedekindDomainHeightOneSpectrumEquiv {R S : Type*} [CommRing R]
     IsDedekindDomain.HeightOneSpectrum R ≃ IsDedekindDomain.HeightOneSpectrum S where
       toFun := e.mapIsDedekindDomainHeightOneSpectrum
       invFun := e.symm.mapIsDedekindDomainHeightOneSpectrum
-      left_inv v := by
-        simp only [mapIsDedekindDomainHeightOneSpectrum, map_symm]
-        exact IsDedekindDomain.HeightOneSpectrum.ext <| comap_map_of_bijective e e.bijective
-      right_inv v := by
-        simp only [mapIsDedekindDomainHeightOneSpectrum, map_symm]
-        exact IsDedekindDomain.HeightOneSpectrum.ext <|
-          map_comap_of_surjective e e.surjective _
+      left_inv _ := IsDedekindDomain.HeightOneSpectrum.ext <| map_of_equiv e
+      right_inv _ := IsDedekindDomain.HeightOneSpectrum.ext <| map_of_equiv e.symm
 
 -- (up to here)
 
@@ -285,7 +280,7 @@ lemma Projectivization.Rat.finite_of_mulHeight_le [Nonempty ι] (B : ℝ) :
     Height.mulHeight (((↑) : ℤ → ℚ) ∘  x.val) ≤ B}
   have hs : s.Finite := by
     simp only [s, Rat.mulHeight_eq_max_abs_of_gcd_eq_one']
-    refine Set.Finite.of_finite_image ?_ Set.injOn_subtype_val
+    refine Set.Finite.of_finite_image ?_ Set.injOn_subtypeVal
     refine Set.Finite.subset (s := {x | ∀ i, |x i| ≤ B}) ?_ fun x hx ↦ ?_
     · refine Set.forall_finite_image_eval_iff.mp fun i ↦ ?_
       simp only [Function.eval, Set.image]

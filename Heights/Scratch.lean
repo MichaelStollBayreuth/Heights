@@ -181,7 +181,7 @@ instance instRatFunc : AdmissibleAbsValues (RatFunc K) where
     · exact vadicAbv.add_le_max (K := K) I x y
   hasFiniteMulSupport {x} hx := by
     rw [Function.HasFiniteMulSupport,
-      ← Set.finite_image_iff (f := Subtype.val) (Set.injOn_subtype_val)]
+      ← Set.finite_image_iff (f := Subtype.val) (Set.injOn_subtypeVal)]
     refine Set.Finite.subset (s := insert (infiniteAbv K (RatFunc K)) ?_) (Set.Finite.insert _ ?_) ?_
     · exact vadicAbv (K := K) (RatFunc K) '' Function.mulSupport (vadicAbv (RatFunc K) · x)
     · exact Set.Finite.image (vadicAbv (RatFunc K)) <| vadicAbv.mulSupport_finite K (RatFunc K) hx

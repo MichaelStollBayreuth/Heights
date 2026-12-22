@@ -79,7 +79,7 @@ lemma Projectivization.Rat.finite_of_mulHeight_le (B : ℝ) :
         Height.mulHeight (((↑) : ℤ → ℚ) ∘  x.val) = ↑(⨆ (i : ι), |x.val i|) :=
         Rat.mulHeight_eq_max_abs_of_gcd_eq_one x.prop
     simp only [s, H]
-    refine Set.Finite.of_finite_image ?_ Set.injOn_subtype_val
+    refine Set.Finite.of_finite_image ?_ Set.injOn_subtypeVal
     refine Set.Finite.subset (s := {x | ∀ i, |x i| ≤ B}) ?_ fun x hx ↦ ?_
     · refine Set.forall_finite_image_eval_iff.mp fun i ↦ ?_
       simp only [Function.eval, Set.image]
