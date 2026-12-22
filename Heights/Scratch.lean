@@ -85,9 +85,7 @@ lemma infiniteAbv_aux_add_le (x y : R) :
   · rw [add_zero]
     simp
   rcases eq_or_ne (x + y) 0 with hxy | hxy
-  · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-    simp [infiniteAbv_aux, infiniteAbv_aux', hxy, hx, hy, Real.exp_nonneg]
-  set_option backward.isDefEq.respectTransparency false in -- temporary measure
+  · simp [infiniteAbv_aux, infiniteAbv_aux', hxy, hx, hy, Real.exp_nonneg]
   simp only [infiniteAbv_aux, infiniteAbv_aux', map_add, EmbeddingLike.map_eq_zero_iff, hx,
     ↓reduceIte, hy]
   have : (Polynomial.isFractionRingToRatFuncEQuiv K R) (x + y) ≠ 0 := by
@@ -100,9 +98,7 @@ lemma infiniteAbv_aux_add_le (x y : R) :
 private
 lemma zero_le_infiniteAbv_aux (x : R) : 0 ≤ infiniteAbv_aux K x := by
   rcases eq_or_ne x 0 with rfl | hx
-  · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-    simp [infiniteAbv_aux, infiniteAbv_aux']
-  set_option backward.isDefEq.respectTransparency false in -- temporary measure
+  · simp [infiniteAbv_aux, infiniteAbv_aux']
   simpa [infiniteAbv_aux, infiniteAbv_aux', hx] using Real.exp_nonneg _
 
 variable (K R) in
@@ -112,12 +108,9 @@ def infiniteAbv : AbsoluteValue R ℝ where
   toFun := infiniteAbv_aux K
   map_mul' x y := by
     rcases eq_or_ne x 0 with rfl | hx
-    · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-      simp [infiniteAbv_aux, infiniteAbv_aux']
+    · simp [infiniteAbv_aux, infiniteAbv_aux']
     rcases eq_or_ne y 0 with rfl | hy
-    · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-      simp [infiniteAbv_aux, infiniteAbv_aux']
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
+    · simp [infiniteAbv_aux, infiniteAbv_aux']
     simp only [infiniteAbv_aux, infiniteAbv_aux', map_mul, mul_eq_zero,
       EmbeddingLike.map_eq_zero_iff, hx, hy, or_self, ↓reduceIte, ← Real.exp_add, Real.exp_eq_exp]
     norm_cast
@@ -125,12 +118,9 @@ def infiniteAbv : AbsoluteValue R ℝ where
       ((RingEquiv.map_ne_zero_iff _).mpr hy)
   nonneg' x := by
     rcases eq_or_ne x 0 with rfl | hx
-    · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-      simp [infiniteAbv_aux, infiniteAbv_aux']
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
+    · simp [infiniteAbv_aux, infiniteAbv_aux']
     simp [infiniteAbv_aux, infiniteAbv_aux', hx, Real.exp_nonneg]
   eq_zero' x := by
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
     rcases eq_or_ne x 0 with rfl | hx <;> simp [infiniteAbv_aux, infiniteAbv_aux']
   add_le' x y :=
     (infiniteAbv_aux_add_le x y).trans <|

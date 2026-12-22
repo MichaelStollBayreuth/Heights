@@ -130,8 +130,7 @@ lemma discrete_iff_not_isNontrivial {v : AbsoluteValue F ℝ} :
     DiscreteTopology (WithAbs v) ↔ ¬ v.IsNontrivial := by
   rw [discreteTopology_iff_isOpen_singleton_zero, Metric.isOpen_singleton_iff]
   refine ⟨fun ⟨ε, hε₀, hε₁⟩ ↦ ?_, fun H ↦ ⟨1 / 2, one_half_pos, fun y hy ↦ ?_⟩⟩
-  · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-    simp only [dist_zero_right, norm_eq_apply_ofAbs] at hε₁
+  · simp only [dist_zero_right, norm_eq_apply_ofAbs] at hε₁
     rw [not_isNontrivial_iff]
     intro x hx₀
     by_contra! h
@@ -144,8 +143,7 @@ lemma discrete_iff_not_isNontrivial {v : AbsoluteValue F ℝ} :
     · replace h := inv_lt_one_of_one_lt₀ h
       rw [← map_inv₀] at h
       exact H (inv_ne_zero hx₀) h
-  · set_option backward.isDefEq.respectTransparency false in -- temporary measure
-    rw [dist_zero_right, norm_eq_apply_ofAbs] at hy
+  · rw [dist_zero_right, norm_eq_apply_ofAbs] at hy
     rcases eq_or_ne y 0 with rfl | hy₀
     · rfl
     · have : WithAbs.equiv v y ≠ 0 := (RingEquiv.map_ne_zero_iff (equiv v)).mpr hy₀
@@ -260,16 +258,13 @@ lemma isHomeomorph_ringEquiv_completion {v₁ v₂ : AbsoluteValue F ℝ} (h : v
   · rw [show ⇑(ringEquiv_completion_of_isEquiv h) = ⇑(ringEquiv_completion_of_isEquiv h).toRingHom
          from rfl]
     stop -- timeout below
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
     rw [congrArg DFunLike.coe (ringEquiv_completion_coeFun_eq ..), ringHom_completion_of_isEquiv]
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
     exact continuous_mapRingHom (continuous_equivWithAbs h)
   · simp [Function.LeftInverse]
   · simp [Function.RightInverse, Function.LeftInverse]
   · rw [show ⇑(ringEquiv_completion_of_isEquiv h).symm =
           ⇑(ringEquiv_completion_of_isEquiv h).symm.toRingHom from rfl]
     rw [ringEquiv_completion_symm_coeFun_eq, ringHom_completion_of_isEquiv]
-    set_option backward.isDefEq.respectTransparency false in -- temporary measure
     stop -- continuous_mapRingHom in Auxiliary?
     exact continuous_mapRingHom (continuous_equivWithAbs (Setoid.symm h))
 
